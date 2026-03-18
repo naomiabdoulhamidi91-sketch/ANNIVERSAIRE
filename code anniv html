@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Joyeux Anniversaire ❤️</title>
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #5f4b8b, #2f2f2f);
+    color: white;
+    text-align: center;
+}
+
+.hidden { display: none; }
+
+.container {
+    padding: 40px;
+}
+
+input, button {
+    padding: 10px;
+    margin-top: 10px;
+    border-radius: 8px;
+    border: none;
+}
+
+button {
+    background-color: #8e44ad;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #732d91;
+}
+
+#cake {
+    margin-top: 20px;
+}
+
+.candle {
+    display: inline-block;
+    width: 10px;
+    height: 40px;
+    background: yellow;
+    margin: 5px;
+    position: relative;
+    cursor: pointer;
+}
+
+.flame {
+    width: 10px;
+    height: 10px;
+    background: orange;
+    border-radius: 50%;
+    position: absolute;
+    top: -10px;
+}
+
+.confetti {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    background: pink;
+    top: 0;
+    animation: fall 3s linear infinite;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(100vh);
+    }
+}
+
+.gallery img {
+    width: 150px;
+    margin: 10px;
+    border-radius: 10px;
+}
+
+.letter {
+    background: rgba(255,255,255,0.1);
+    padding: 20px;
+    border-radius: 15px;
+    margin-top: 20px;
+}
+</style>
+</head>
+<body>
+
+<div class="container" id="login">
+    <h2>Entre ta date de naissance 🎂</h2>
+    <input type="date" id="birthdate">
+    <br>
+    <button onclick="checkDate()">Valider</button>
+    <p id="error"></p>
+</div>
+
+<div class="container hidden" id="letterPage">
+    <h1>📩 Ouvre ta lettre</h1>
+    <button onclick="openLetter()">Ouvrir</button>
+    <div class="letter hidden" id="letter">
+        <h2>Joyeux anniversaire ❤️</h2>
+        <p>
+           HAHAHA joyeux anniversaire brotherrrr,
+           joyeux 17 ans ma twins à vie!!!!!!
+    </div>
+</div>
+
+<div class="container hidden" id="cakePage">
+    <h2>🎂 Souffle les bougies !</h2>
+    <div id="cake">
+        <div class="candle" onclick="blow(this)"><div class="flame"></div></div>
+        <div class="candle" onclick="blow(this)"><div class="flame"></div></div>
+        <div class="candle" onclick="blow(this)"><div class="flame"></div></div>
+    </div>
+</div>
+
+<div class="container hidden" id="finalPage">
+    <h2>🎉 Surprise 🎉</h2>
+    <p> us version wish ta capter</p>
+    <div class="gallery">
+        <img src="https://img.over-blog-kiwi.com/0/86/02/84/20161225/ob_063376_bob.png">
+        <img src="https://i.pinimg.com/736x/32/4c/74/324c742b8adc8e415f99c2a53f18b20b.jpg">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR45djzBls10U7QCnIL8nqn2tuJEc8_5jr3Xg&s">
+    </div>
+</div>
+<!-- 🎵 MUSIQUE -->
+<audio id="music" src="video.mp3"></audio>
+
+<script>
+const correctDate = "2009-03-19"; // CHANGE ICI
+let blown = 0;
+
+function checkDate() {
+    const input = document.getElementById("birthdate").value;
+    if (input === correctDate) {
+        document.getElementById("login").classList.add("hidden");
+        document.getElementById("letterPage").classList.remove("hidden");
+    } else {
+        document.getElementById("error").innerText = "Mauvaise date 😢";
+    }
+}
+
+function openLetter() {
+    document.getElementById("letter").classList.remove("hidden");
+    setTimeout(() => {
+        document.getElementById("letterPage").classList.add("hidden");
+        document.getElementById("cakePage").classList.remove("hidden");
+    }, 3000);
+}
+
+function blow(candle) {
+    if (candle.querySelector(".flame")) {
+        candle.removeChild(candle.querySelector(".flame"));
+        blown++;
+    }
+
+    if (blown === 3) {
+        showConfetti();
+        document.getElementById("cakePage").classList.add("hidden");
+        document.getElementById("finalPage").classList.remove("hidden");
+    }
+}
+
+function showConfetti() {
+    for (let i = 0; i < 100; i++) {
+        let conf = document.createElement("div");
+        conf.classList.add("confetti");
+        conf.style.left = Math.random() * 100 + "vw";
+        conf.style.animationDuration = (Math.random() * 3 + 2) + "s";
+        document.body.appendChild(conf);
+    }
+}
+</script>
+
+</body>
+</html>
+ 
